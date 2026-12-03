@@ -4,7 +4,7 @@
 
 <h1>pi-session-index</h1>
 
-<p><b>会话列表 5.9 秒 → 8 毫秒，pi 一行都不用改。</b></p>
+<p><b>只要会话列表时：5.9 秒 → 8 毫秒，pi 一行都不用改。</b></p>
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
@@ -18,7 +18,7 @@ pi 把每个会话写成 JSONL，列一次清单要扫几百个文件，长会�
 这个工具在会话旁边建一份 SQLite 索引，只读文件头 —— <b>不写 sessions/、不给 pi 打补丁、删了自动重建</b>。
 </p>
 
-<p><i>A SQLite index over pi's JSONL sessions — 406 sessions from 5.9 s to 8 ms, without touching pi.</i></p>
+<p><i>A SQLite index over pi's JSONL sessions — listing 406 sessions goes from 5.9 s to 8 ms, without touching pi.</i></p>
 
 </div>
 
@@ -44,6 +44,8 @@ It mirrors the metadata into SQLite next to the sessions and reads the list from
   warm run      8 ms   (only files whose mtime changed are re-read)
   full mode   5.9 s    (opt-in: also counts messages and grabs the last message)
 ```
+
+The 8 ms number is for the session list (title, cwd, timestamps), compared with `listAll()` doing a full read. If you also need message counts and the last message, full mode reads whole files and costs about the same as `listAll()` the first time.
 
 The JSONL files stay the source of truth. The database is a disposable cache — delete it and it rebuilds itself.
 
@@ -72,7 +74,7 @@ pi-session-index --watch 5           # rescan every 5s
 $ pi-session-index
 indexed 406 sessions across 39 projects in 188ms
   added 406 · updated 0 · unchanged 0 · removed 0
-  db  ~/.pi/agent/pi-session-index.sqlite (4KB)
+  db  ~/.pi/agent/pi-session-index.sqlite
 ```
 
 ## API
